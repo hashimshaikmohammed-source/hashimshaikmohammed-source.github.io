@@ -171,6 +171,18 @@ body.day-mode .visitor-count{color:#4b2c16}
 body.day-mode .wfm-atmosphere{opacity:.55}
 body.day-mode .wfm-atmosphere:before{background:radial-gradient(520px circle at var(--pointer-x) var(--pointer-y),#d8752830,transparent 62%),radial-gradient(ellipse at 16% 24%,#d8752818,transparent 32%),radial-gradient(ellipse at 82% 72%,#d8752812,transparent 34%)}
 @media(prefers-reduced-motion:reduce){.wfm-atmosphere:before,.wfm-atmosphere:after,.wfm-nodes i,.wfm-nodes i:after{animation:none!important;transition:none!important}}
+
+/* Tighter section rhythm for a smoother, continuous reading flow */
+section.content{padding:44px 0!important}
+section.content .section-head{margin-bottom:20px}
+.metrics{padding:10px 0 38px}
+section.content + section.content{border-top-color:#56331e88}
+@media(max-width:650px){
+  section.content{padding:32px 0!important}
+  section.content .section-head{margin-bottom:16px}
+  .metrics{padding:8px 0 26px}
+}
+
 </style>
 </head>
 <body>
