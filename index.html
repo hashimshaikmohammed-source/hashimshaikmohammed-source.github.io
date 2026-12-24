@@ -125,6 +125,20 @@ body.day-mode .wfm-flow{background:linear-gradient(90deg,transparent,#b9652444,#
 @media(max-width:650px){.wfm-label{font-size:7px;left:10px;bottom:9px}.wfm-bars{right:4%;bottom:4%}.mode-toggle{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.wfm-grid,.wfm-scan,.wfm-flow,.wfm-nodes i,.wfm-bars i{animation:none!important}}
 
+
+.visitor-counter-wrap{width:min(var(--max),calc(100% - 42px));margin:4px auto 0;padding:0 0 20px}
+.visitor-counter{display:flex;align-items:center;justify-content:center;gap:14px;padding:17px 22px;border:1px solid #8a512b80;border-radius:14px;background:linear-gradient(115deg,#26160dce,#130c08e8);box-shadow:0 12px 34px #0005,inset 0 1px 0 #ffffff18;position:relative;overflow:hidden}
+.visitor-icon{font-size:24px;color:#ffb66a;text-shadow:0 0 16px #ff9b38}
+.visitor-copy{display:flex;flex-direction:column;line-height:1.4}
+.visitor-copy strong{font:700 11px 'DM Mono',monospace;letter-spacing:.16em;color:#ffc27b}
+.visitor-copy span{font-size:11px;color:#c2a58e}
+.visitor-count{min-width:48px;display:flex;align-items:center;justify-content:center;color:#fff0dc;font:800 24px Manrope;font-variant-numeric:tabular-nums}
+.visitor-loading{font:10px 'DM Mono',monospace;color:#c2a58e}
+body.day-mode .visitor-counter{background:linear-gradient(115deg,#fffaf3,#f0dfcc);border-color:#d9bda2;box-shadow:0 12px 34px #72502c14,inset 0 1px 0 #fff}
+body.day-mode .visitor-copy span{color:#725d4b}
+body.day-mode .visitor-count{color:#4b2c16}
+@media(max-width:500px){.visitor-counter{gap:10px;padding:14px}.visitor-copy span{font-size:10px}.visitor-count{font-size:21px}}
+
 </style>
 </head>
 <body>
@@ -160,7 +174,8 @@ body.day-mode .wfm-flow{background:linear-gradient(90deg,transparent,#b9652444,#
 </div></div></section>
 <section class="content" id="education"><div class="wrap"><div class="section-head"><div><div class="kicker">ACADEMIC BACKGROUND</div><h2>Education & languages</h2></div></div><div class="education"><div class="edu"><b>B.Tech · Mechanical Engineering</b><p>JNTU Anantapur · 2017</p></div><div class="edu"><b>Intermediate · M.P.C.</b><p>Narayana Junior College · 2013</p></div><div class="edu"><b>S.S.C.</b><p>Ideal English High School · 2011</p></div><div class="edu"><b>Languages</b><p>English · Hindi · Telugu</p></div></div></div></section>
 <section class="content" id="contact"><div class="wrap"><div class="contact"><div><div class="kicker">LET'S CONNECT</div><h2>Ready to improve the next operation.</h2><p>Based in Hyderabad, Telangana, India · Open to relevant WFM, RTA and team leadership opportunities.</p></div><div class="contact-actions"><a class="btn" href="mailto:hashimshaikmohammed@gmail.com">Email me ↗</a><a class="btn ghost" href="resume.pdf" download>Resume ↓</a></div></div></div></section>
-</main><footer>© <span id="year"></span> S. Md. Hashim · Workforce Management & Contact Centre Operations</footer>
+</main><div class="visitor-counter-wrap" aria-label="Website visitor statistics"><div class="visitor-counter"><span class="visitor-icon" aria-hidden="true">◉</span><div class="visitor-copy"><strong>VISITORS</strong><span>Total visits to this portfolio</span></div><div class="counterapi visitor-count" ns="hashimshaikmohammed-source.github.io" action="view" key="portfolio-visits" style="min-height:34px" aria-live="polite"><span class="visitor-loading">Counting visits…</span></div></div></div><footer>© <span id="year"></span> S. Md. Hashim · Workforce Management & Contact Centre Operations</footer>
+<script async src="https://counterapi.com/c.js?ns=hashimshaikmohammed-source.github.io"></script>
 <script>
 const $=s=>document.querySelector(s);
 const menu=$('#menu'),nav=$('#navlinks');menu.addEventListener('click',()=>{let o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'✕':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
