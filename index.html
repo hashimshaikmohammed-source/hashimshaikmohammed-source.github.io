@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S. Md. Hashim | Senior RTA / Intraday Analyst</title>
+<meta name="description" content="Portfolio of S. Md. Hashim, workforce management professional in Hyderabad.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#152238;--soft:#52607a;--line:#d9e0ec;--navy:#1b2a4a;--blue:#2457d6;--tint:#eef2fa}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101a2e;--ink:#eef2fa;--soft:#aab7d0;--line:#2b3a58;--navy:#0a1222;--blue:#7ea4ff;--tint:#17243d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Source Sans 3',system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .6em}
+.wrap{max-width:960px;margin:auto;padding:0 20px}
+a{color:var(--blue)}
+nav{display:flex;flex-wrap:wrap;gap:18px;justify-content:flex-end;padding:16px 0}
+nav a{color:var(--ink);text-decoration:none}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.hero{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center;padding:30px 0 50px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem)}
+.hero img{width:100%;border-radius:150px 150px 12px 12px;border:8px solid var(--tint);background:#fff}
+#role{color:var(--blue);font-weight:600;min-height:1.6em}
+.btn{display:inline-block;background:var(--blue);color:var(--bg);padding:10px 20px;border-radius:6px;text-decoration:none;margin:0 10px 10px 0}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.stats{display:flex;flex-wrap:wrap;gap:20px 60px;padding-bottom:40px}
+.stats b{display:block;font:700 2.4rem Sora,sans-serif}
+.track{display:flex;gap:3px;overflow-x:auto;padding-bottom:8px}
+.track button{flex:1 0 110px;text-align:left;line-height:1.3;border-radius:2px}
+.track small{display:block}
+#detail{background:var(--tint);padding:24px;border-radius:8px;margin-top:12px}
+.filters,.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{margin-top:18px;padding:0;list-style:none}
+.chips li{background:var(--tint);padding:6px 14px;border-radius:6px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img{max-width:260px;margin:auto;order:-1;display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><button id="theme">Dark mode</button></nav>
+<header class="hero">
+<div>
+<h1>S. Md. Hashim</h1>
+<p id="role">Senior RTA / Intraday Analyst</p>
+<p>Workforce management professional with 9+ years in BPO and operations, now in the Global Command Centre at Intouch CX, Hyderabad. I work on forecasting, intraday performance and reporting across voice and non-voice operations.</p>
+<a class="btn" href="resume.pdf" download>Download resume</a><a class="btn" href="#contact">Contact me</a>
+</div>
+<img src="photo.jpg" alt="S. Md. Hashim in a navy suit">
+</header>
+<div class="stats">
+<div><b data-n="9">9+</b>years in BPO and operations</div>
+<div><b data-n="130">130+</b>agents in floor and seat planning</div>
+<div><b data-n="25">25</b>member review team led</div>
+</div>
+<section id="experience">
+<h2>Experience</h2>
+<p>Select a role to see what I did there.</p>
+<div class="track" id="track"></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+<section id="skills">
+<h2>Skills and tools</h2>
+<div class="filters" id="filters"></div>
+<ul class="chips" id="chips"></ul>
+</section>
+<section id="education">
+<h2>Education</h2>
+<p>B.Tech, Mechanical Engineering, JNTU Anantapur, 2017<br>Intermediate (M.P.C.), Narayana Junior College, 2013<br>S.S.C., Ideal English High School, 2011</p>
+<p>Languages: English, Hindi, Telugu</p>
+</section>
+<section id="contact">
+<h2>Contact</h2>
+<p>Hyderabad, Telangana, India<br><a href="mailto:hashimshaikmohammed@gmail.com">hashimshaikmohammed@gmail.com</a></p>
+</section>
+</div>
+<script>
+// Edit these lists to update the site. Roles run oldest to newest.
+const jobs=[
+["2017–18","Technical Support Executive (BPO)","PVM Med Trans Services, Kurnool",["Supported customers over calls and chat","Troubleshot technical issues and resolved complaints"]],
+["2018–19","XML Developer and Team Leader","Subodh Business Solutions, Kurnool",["Led and mentored a 25-member review team","Created guidelines that improved consistency and accuracy"]],
+["2019–21","XML Analyst (Freelance)","McKey Solutions, Bangalore",["Managed editorial workflows per journal policy","Gave quality-control feedback to production management"]],
+["2021–22","Digital Interaction Executive","[24]7.ai, Hyderabad",["Handled web chat, email and social media interactions","Escalated priority issues for timely resolution"]],
+["2022–23","Senior Analyst","Rehan Technologies, Kurnool",["Planned and managed projects and resources","Identified risks early and tracked milestones"]],
+["2023–24","Senior Customer Service Associate","Firstsource Solutions, Hyderabad",["Resolved queries through calls and live chat","Upsold products and services based on customer needs"]],
+["2024–26","Real Time Analyst, WFM","Firstsource Solutions, Hyderabad",["Monitored adherence and service levels","Managed intraday adjustments and staffing gaps","Planned floor and seat allocation for 130+ agents","Built Excel dashboards and real-time reports"]],
+["Nov 2026–now","Senior RTA / Intraday Analyst","Intouch CX, Hyderabad",["Forecasting and reforecasting","Forecast accuracy and performance reporting","Maintaining performance history","Syncing with sites and clients","Voice and non-voice support","Skill audits"]]];
+const skills={"WFM and RTA":["Forecasting","Intraday management","Real-time adherence","Occupancy monitoring","SLA tracking","Queue and skill monitoring","Shrinkage tracking","Floor and seat planning","Skill audits"],
+"Reporting":["Excel dashboards","MIS reports","Forecast accuracy","Trend analysis","Root-cause analysis","Process improvement"],
+"Leadership":["Escalation management","Quality and compliance","Team coaching","Stakeholder communication"],
+"Tools":["MS Excel","NICE IEX","Calabrio ONE by Verint","Google Sheets"]};
+const $=id=>document.getElementById(id);
+const press=(box,b)=>[...box.children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+function add(box,html,fn){const b=document.createElement("button");b.innerHTML=html;b.onclick=()=>{press(box,b);fn()};box.append(b);return b}
+let last;
+jobs.forEach(([when,title,org,list])=>{last=add($("track"),`<small>${when}</small>${title}`,()=>{
+$("detail").innerHTML=`<h3>${title}</h3><p>${org}, ${when}</p><ul>${list.map(i=>`<li>${i}</li>`).join("")}</ul>`})});
+last.click();$("track").scrollLeft=9999;
+let first;
+for(const k in skills){const b=add($("filters"),k,()=>{$("chips").innerHTML=skills[k].map(s=>`<li>${s}</li>`).join("")});first=first||b}
+first.click();
+const roles=["Senior RTA / Intraday Analyst","Workforce Management","Forecasting and reporting"];
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let r=0;if(!still)setInterval(()=>$("role").textContent=roles[++r%roles.length],3000);
+const root=document.documentElement,t=$("theme");
+function theme(d){root.dataset.theme=d?"dark":"light";t.textContent=d?"Light mode":"Dark mode"}
+theme(matchMedia("(prefers-color-scheme: dark)").matches);
+t.onclick=()=>theme(root.dataset.theme!=="dark");
+</script>
+</body>
+</html>
