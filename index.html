@@ -148,6 +148,29 @@ body.day-mode .visitor-count{color:#4b2c16}
 .welcome-greeting .holiday-mark,.welcome-greeting .holiday-greeting-art{display:none!important}
 .welcome-greeting.holiday-active .welcome-copy{padding-right:0!important;max-width:100%;width:100%}
 .welcome-greeting{max-width:100%}
+
+/* Enhanced interactive WFM atmosphere: cursor-reactive glow, brighter signal rails and live nodes */
+.wfm-atmosphere{opacity:.82;isolation:isolate;--pointer-x:50vw;--pointer-y:42vh;transition:opacity .35s ease}
+.wfm-atmosphere:before{content:"";position:absolute;inset:-12%;background:radial-gradient(520px circle at var(--pointer-x) var(--pointer-y),#ffb45a26,transparent 62%),radial-gradient(ellipse at 16% 24%,#ff8b3520,transparent 32%),radial-gradient(ellipse at 82% 72%,#ffb45a18,transparent 34%);mix-blend-mode:screen;transition:background .12s linear;animation:wfmAmbientBreath 8s ease-in-out infinite alternate}
+.wfm-atmosphere:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,#ffc27b08 48%,transparent 76%);background-size:220% 100%;animation:wfmSheen 14s linear infinite;mix-blend-mode:screen}
+.wfm-grid{background-image:linear-gradient(#ffbd7415 1px,transparent 1px),linear-gradient(90deg,#ffbd7415 1px,transparent 1px);background-size:54px 54px;filter:drop-shadow(0 0 2px #ff9b3818)}
+.wfm-scan{height:28%;background:linear-gradient(180deg,transparent,#ffad5514 42%,#ffc27b35 50%,#ffad5514 58%,transparent);filter:blur(3px);mix-blend-mode:screen}
+.wfm-flow{height:2px;background:linear-gradient(90deg,transparent,#ffb45a00 12%,#ff9b38bb 42%,#fff0d1 50%,#ff9b38bb 58%,transparent);box-shadow:0 0 8px #ff9b38aa,0 0 22px #ff9b3866;filter:drop-shadow(0 0 5px #ffc27b88)}
+.flow-two{height:1px;box-shadow:0 0 14px #ff9b38aa,0 0 28px #ff9b3844}
+.wfm-nodes i{width:8px;height:8px;border:1px solid #ffe0ae;background:#ffb45a;box-shadow:0 0 8px #ffad55,0 0 20px #ff8a24aa,0 0 36px #ff8a2444;animation:nodePulse 2.6s ease-in-out infinite}
+.wfm-nodes i:after{content:"";position:absolute;inset:-7px;border:1px solid #ffbd7466;border-radius:50%;animation:nodeRipple 2.6s ease-out infinite}
+.wfm-nodes i:nth-child(2):after{animation-delay:-1s}.wfm-nodes i:nth-child(3):after{animation-delay:-1.7s}.wfm-nodes i:nth-child(4):after{animation-delay:-.5s}.wfm-nodes i:nth-child(5):after{animation-delay:-1.3s}.wfm-nodes i:nth-child(6):after{animation-delay:-2s}
+.wfm-bars{opacity:.38;filter:drop-shadow(0 0 7px #ff9b3855)}
+.wfm-bars i{width:5px;box-shadow:0 0 8px #ff9b3888,0 0 18px #ff9b3844}
+.wfm-label{color:#ffd19a88;text-shadow:0 0 12px #ff9b3877}
+@keyframes wfmAmbientBreath{0%{opacity:.55;transform:scale(.98)}100%{opacity:1;transform:scale(1.04)}}
+@keyframes wfmSheen{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@keyframes nodeRipple{0%{transform:scale(.45);opacity:.75}100%{transform:scale(2.1);opacity:0}}
+.wfm-atmosphere.signal-hit:before{animation:wfmHit .7s ease-out}
+@keyframes wfmHit{0%{filter:brightness(1)}35%{filter:brightness(2.2)}100%{filter:brightness(1)}}
+body.day-mode .wfm-atmosphere{opacity:.55}
+body.day-mode .wfm-atmosphere:before{background:radial-gradient(520px circle at var(--pointer-x) var(--pointer-y),#d8752830,transparent 62%),radial-gradient(ellipse at 16% 24%,#d8752818,transparent 32%),radial-gradient(ellipse at 82% 72%,#d8752812,transparent 34%)}
+@media(prefers-reduced-motion:reduce){.wfm-atmosphere:before,.wfm-atmosphere:after,.wfm-nodes i,.wfm-nodes i:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -228,4 +251,7 @@ function renderChart(key){const d=datasets[key],svg=$('#mainChart'),w=680,h=220,
 $('#chartTitle').textContent=d.title;$('#chartUnit').textContent=d.unit;$('#gaugeValue').textContent=d.v1;$('#gaugeValue2').textContent=d.v2;$('#gaugeTitle').textContent=d.t1;$('#gaugeTitle2').textContent=d.t2;$('#gaugeSub').textContent=d.s1;$('#gaugeSub2').textContent=d.s2;$('#gaugeArc').style.strokeDashoffset=264*(1-d.g1/100);$('#gaugeArc2').style.strokeDashoffset=264*(1-d.g2/100);$('#statA').textContent=d.stats[0];$('#statB').textContent=d.stats[1];$('#statC').textContent=d.stats[2];$('#statD').textContent=d.stats[3];$('#mainLegend').innerHTML='<span><i class="legend-dot" style="background:#57e1e4"></i>'+d.primary+'</span><span><i class="legend-dot" style="background:#6da8ff"></i>'+d.secondary+'</span>'}
 document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});btn.classList.add('active');btn.setAttribute('aria-selected','true');renderChart(btn.dataset.view);$('#lastUpdate').textContent='View changed · '+new Date().toLocaleTimeString('en-IN')}));
 renderChart('service');setInterval(()=>{$('#lastUpdate').textContent='Demo refreshed · '+new Date().toLocaleTimeString('en-IN')},15000);
+
+/* WFM signal glow follows visitor movement and briefly pulses on click. */
+(()=>{const layer=document.querySelector('.wfm-atmosphere');if(!layer)return;let pulseTimer;window.addEventListener('pointermove',event=>{layer.style.setProperty('--pointer-x',event.clientX+'px');layer.style.setProperty('--pointer-y',event.clientY+'px')},{passive:true});window.addEventListener('pointerdown',()=>{layer.classList.add('signal-hit');clearTimeout(pulseTimer);pulseTimer=setTimeout(()=>layer.classList.remove('signal-hit'),750)},{passive:true});})();
 </script></body></html>
