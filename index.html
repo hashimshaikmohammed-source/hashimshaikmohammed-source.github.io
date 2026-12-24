@@ -179,24 +179,24 @@ body.day-mode .visitor-count{color:#4b2c16}
 const $=s=>document.querySelector(s);
 const menu=$('#menu'),nav=$('#navlinks');menu.addEventListener('click',()=>{let o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'✕':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
 $('#year').textContent=new Date().getFullYear();
-/* Visitor counter: JSONP avoids cross-origin fetch restrictions and reports failures visibly. */
+/* Visitor counter powered by CountAPI (public JSON endpoint). */
 (function(){
   const display=document.getElementById('visitor-count');
   if(!display) return;
-  let finished=false;
-  const showError=()=>{if(!finished){finished=true;display.textContent='Visit count unavailable';}};
-  const timer=setTimeout(showError,10000);
-  window.portfolioVisitCounterCallback=function(data){
-    clearTimeout(timer); finished=true;
-    if(data && typeof data.value!=='undefined'){
-      display.textContent=Number(data.value).toLocaleString();
-      display.setAttribute('aria-label','Total portfolio visits: '+data.value);
-    } else { display.textContent='Visit count unavailable'; }
-  };
-  const script=document.createElement('script');
-  script.src='https://counterapi.com/api/hashimshaikmohammed-source.github.io/view/portfolio-visits?callback=portfolioVisitCounterCallback&_='+Date.now();
-  script.onerror=function(){clearTimeout(timer);showError();};
-  document.head.appendChild(script);
+  const endpoint='https://countapi.mileshilliard.com/api/v1/hit/hashimshaikmohammed_portfolio_views_2026';
+  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),10000));
+  Promise.race([fetch(endpoint,{cache:'no-store'}),timeout])
+    .then(response=>{if(!response.ok) throw new Error('HTTP '+response.status);return response.json();})
+    .then(data=>{
+      if(data && data.value!==undefined){
+        display.textContent=Number(data.value).toLocaleString();
+        display.setAttribute('aria-label','Total portfolio page views: '+data.value);
+      } else throw new Error('Missing count');
+    })
+    .catch(()=>{
+      display.textContent='Visit count temporarily unavailable';
+      display.setAttribute('aria-label','Visitor count temporarily unavailable');
+    });
 })();
 function clock(){const d=new Date();const localTime=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZoneName:'short'}).format(d);const siteClock=$('#site-clock');if(siteClock)siteClock.textContent=localTime;const legacyClock=$('#clock');if(legacyClock)legacyClock.textContent=localTime}clock();setInterval(clock,1000);
 const modeButton=$('#mode-toggle');
