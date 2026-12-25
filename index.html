@@ -228,6 +228,12 @@ body.day-mode .theme-panel{background:color-mix(in srgb,#fffaf3 92%,var(--theme-
 body.day-mode .theme-open{background:linear-gradient(120deg,color-mix(in srgb,var(--theme-accent) 16%,white),#fffaf3);color:#34251a}
 @media(max-width:650px){.nav-actions{gap:6px}.theme-open{padding:8px 9px;font-size:10px}.theme-panel{right:14px}.theme-swatches{gap:7px}.theme-swatches>button{padding:7px;font-size:10px}}
 
+
+/* Keep the theme chooser above page content and the sticky navigation. */
+header{z-index:10000!important;overflow:visible!important}
+.theme-panel{z-index:10001!important}
+.theme-panel:not([hidden]){position:fixed!important;top:78px!important}
+@media(max-width:650px){.theme-panel:not([hidden]){top:72px!important}}
 </style>
 </head>
 <body>
